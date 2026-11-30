@@ -1,0 +1,133 @@
+.benefit {
+  padding: 30px 0;
+
+  @include vp-1024 {
+    padding: 50px 0;
+  }
+
+  @include vp-1304 {
+    padding: 60px 0;
+  }
+
+  &__wrapper {
+    padding: 20px 20px 40px 20px;
+    background-color: $color-cornflower-blue;
+    border-radius: 16px;
+
+    @include vp-768 {
+      padding: 40px 24px 58px 24px;
+    }
+
+    @include vp-1024 {
+      padding: 40px 60px;
+    }
+
+    @include vp-1304 {
+      padding: 54px 0 54px 80px;
+      display: flex;
+      position: relative;
+      align-items: center;
+      justify-content: flex-end;
+    }
+  }
+
+  &__picture {
+    @include vp-1304 {
+      flex-shrink: 0;
+      width: 600px;
+    }
+  }
+
+  &__image {
+    margin: 0 auto 20px auto;
+
+    @include vp-768 {
+      margin: 0 auto 40px auto;
+    }
+
+    @include vp-1304 {
+      margin: 0;
+    }
+  }
+
+  &__content {
+    @include vp-1304 {
+      position: absolute;
+      left: 80px;
+      top: 80px;
+      width: 570px;
+      z-index: 20;
+    }
+  }
+
+  &__title {
+    margin: 0 0 12px 0;
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 28px;
+    letter-spacing: -0.04em;
+    color: $color-white;
+
+    @include vp-1024 {
+      margin: 0 0 20px 0;
+      font-size: 32px;
+      line-height: 36px;
+    }
+  }
+
+  &__heading-text {
+    margin: 0 0 24px 0;
+    font-size: 16px;
+    line-height: 22px;
+    color: $color-white;
+
+    @include vp-1024 {
+      margin: 0 0 32px 0;
+      font-size: 18px;
+      line-height: 24px;
+    }
+  }
+
+  &__list {
+    margin: 0 0 32px 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    color: $color-white;
+
+    @include vp-768 {
+      margin: 0 0 37px 0;
+      gap: 13px 0;
+    }
+
+    @include vp-1024 {
+      gap: 15px;
+      margin: 0 0 38px 0;
+    }
+
+    @include vp-1304 {
+      gap: 13px;
+      margin: 0 0 41px 0;
+    }
+  }
+  &__item {
+    display: flex;
+    gap: 15px;
+  }
+
+  &__text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 18px;
+    color: $color-white;
+  }
+
+  &__bottom-text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 18px;
+    color: $color-white;
+    letter-spacing: -0.02em;
+  }
+}

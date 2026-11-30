@@ -1,0 +1,96 @@
+// ==========================================
+// 1. REBOOT / RESET (Базовый сброс стилей)
+// ==========================================
+
+// Глобальный box-sizing и сброс отступов для всех элементов
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+// Корректное отображение html и body
+html {
+  height: 100%;
+  -webkit-text-size-adjust: 100%; // Запрет изменения размера шрифта при смене ориентации на iOS
+  -moz-tab-size: 4; // Размер табуляции
+  tab-size: 4;
+  scroll-behavior: smooth; // Плавный скролл по якорям (опционально)
+}
+
+// Сброс списков (часто используются в навигации)
+ul,
+ol {
+  list-style: none;
+}
+
+// Базовые настройки для интерактивных элементов
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: 100%;
+  background: transparent;
+  border: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+// Убираем фокус по умолчанию (для доступности лучше потом настроить :focus-visible)
+:focus-visible {
+  outline: 2px solid $color-black-russian; // Пример доступного фокуса
+}
+
+// ==========================================
+// 2. ВАШИ СТИЛИ (Интегрированные и дополненные)
+// ==========================================
+
+body {
+  font-family: $ff-main;
+  font-style: normal;
+  font-weight: 400;
+  color: $color-black-russian;
+  background-color: $color-white;
+
+  // Структура прижатого футера (Sticky Footer)
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+
+  // Улучшение рендеринга шрифтов
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+main {
+  padding: 70px 0 0 0;
+  flex: 1 0 auto;   
+
+  @include vp-768 {
+    padding: 80px 0 0 0;
+  }
+
+  @include vp-1024 {
+    padding: 72px 0 0 0;
+  }
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+a {
+  color: $color-black-russian;
+  text-decoration: none;
+
+  // Плавный переход для ссылок
+  transition: color 0.3s ease;
+}
