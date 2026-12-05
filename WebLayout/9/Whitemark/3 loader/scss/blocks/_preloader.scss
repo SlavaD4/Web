@@ -1,0 +1,120 @@
+.preloader {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background-color: #020301;
+    z-index: 1000;
+    overflow: hidden; // чтобы вынесенные за край экрана логотипы не создавали горизонтальную полосу прокрутки.
+
+    &__logo {
+        z-index: 120;
+        color: white;
+    }
+
+    &__alcon {
+        position: absolute;
+        top: 121px;
+        left: 135px;
+    }
+
+    &__sminex {
+        position: absolute;
+        top: 62px;
+        left: 487px;
+    }
+
+    &__wafidevelopment {
+        position: absolute;
+        top: 269px;
+        left: 578px;
+    }
+
+    &__reference {
+        position: absolute;
+        top: 352px;
+        left: 399px;
+    }
+
+    &__whitemark {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    &__coldy {
+        position: absolute;
+        top: 151px;
+        right: 520px;
+    }
+
+    &__cutu {
+        position: absolute;
+        top: 122px;
+        right: 185px;
+    }
+
+    &__aeon {
+        position: absolute;
+        top: 343px;
+        right: 315px;
+    }
+
+    &__forma {
+        position: absolute;
+        bottom: 250px;
+        right: 518px;
+    }
+
+    &__snegiri {
+        position: absolute;
+        bottom: 150px;
+        right: 411px;
+    }
+
+    &__ingrad {
+        position: absolute;
+        bottom: -11px;
+        right: 178px;
+    }
+
+    &__gals {
+        position: absolute;
+        bottom: 179px;
+        left: 499px;
+    }
+
+    &__veren {
+        position: absolute;
+        bottom: 69px;
+        left: 200px;
+    }
+
+    &__download {
+        position: absolute;
+        bottom: 80px;
+        width: 280px;
+        height: 2px;
+        border-radius: 60px;
+        background-color: #484848;
+        overflow: hidden;
+        z-index: 110;
+    }
+
+    &__download-bar {
+        width: 0%;
+        height: 100%;
+        background-color: #ffffff;
+        animation: fill 3s ease-in-out forwards; /* forwards сохраняет 100% в конце */
+    }
+}
+
+@keyframes fill {
+    from {
+        width: 0%;
+    }
+    to {
+        width: 100%;
+    }
+}

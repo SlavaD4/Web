@@ -1,0 +1,8 @@
+.preloader {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background-color: #020301;
+  z-index: 1000;
+}/*# sourceMappingURL=preloader.css.map */
