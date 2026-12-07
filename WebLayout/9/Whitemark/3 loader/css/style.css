@@ -396,77 +396,95 @@ textarea {
   overflow: hidden;
 }
 .preloader__logo {
-  z-index: 120;
-  color: white;
-}
-.preloader__alcon {
-  position: absolute;
-  top: 121px;
-  left: 135px;
-}
-.preloader__sminex {
-  position: absolute;
-  top: 62px;
-  left: 487px;
-}
-.preloader__wafidevelopment {
-  position: absolute;
-  top: 269px;
-  left: 578px;
-}
-.preloader__reference {
-  position: absolute;
-  top: 352px;
-  left: 399px;
-}
-.preloader__whitemark {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
+  z-index: 120;
+  color: white;
+  animation-name: fly-to-center;
+  animation-duration: 6.5s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.8, 1);
+  animation-delay: var(--delay);
+  animation-fill-mode: both;
+  will-change: transform, opacity;
 }
-.preloader__coldy {
-  position: absolute;
-  top: 151px;
-  right: 520px;
+.preloader__logo--logo-cutu {
+  --start-x: 60vw;
+  --start-y: -60vh;
+  --delay: 0.8s;
 }
-.preloader__cutu {
-  position: absolute;
-  top: 122px;
-  right: 185px;
+.preloader__logo--logo-reference {
+  --start-x: -60vw;
+  --start-y: 15vh;
+  --delay: 1.6s;
 }
-.preloader__aeon {
-  position: absolute;
-  top: 343px;
-  right: 315px;
+.preloader__logo--logo-gals {
+  --start-x: -15vw;
+  --start-y: 60vh;
+  --delay: 2.4s;
 }
-.preloader__forma {
-  position: absolute;
-  bottom: 250px;
-  right: 518px;
+.preloader__logo--logo-ingrad {
+  --start-x: 60vw;
+  --start-y: 60vh;
+  --delay: 3.2s;
 }
-.preloader__snegiri {
-  position: absolute;
-  bottom: 150px;
-  right: 411px;
+.preloader__logo--logo-alcon {
+  --start-x: -60vw;
+  --start-y: -15vh;
+  --delay: 4s;
 }
-.preloader__ingrad {
-  position: absolute;
-  bottom: -11px;
-  right: 178px;
+.preloader__logo--logo-coldy {
+  --start-x: 15vw;
+  --start-y: -60vh;
+  --delay: 4.8s;
 }
-.preloader__gals {
-  position: absolute;
-  bottom: 179px;
-  left: 499px;
+.preloader__logo--logo-forma {
+  --start-x: 15vw;
+  --start-y: 60vh;
+  --delay: 5.6s;
 }
-.preloader__veren {
-  position: absolute;
-  bottom: 69px;
-  left: 200px;
+.preloader__logo--logo-sminex {
+  --start-x: -15vw;
+  --start-y: -60vh;
+  --delay: 6.4s;
+}
+.preloader__logo--logo-veren {
+  --start-x: -60vw;
+  --start-y: 60vh;
+  --delay: 6.8s;
+}
+.preloader__logo--logo-wafidevelopment {
+  --start-x: 60vw;
+  --start-y: 60vh;
+  --delay: 7s;
+}
+.preloader__logo--logo-aeon {
+  --start-x: -15vw;
+  --start-y: -60vh;
+  --delay: 7.2s;
+}
+.preloader__logo--logo-snegiri {
+  --start-x: 15vw;
+  --start-y: 60vh;
+  --delay: 7.4s;
+}
+.preloader__logo--logo-whitemark {
+  --start-x: 0vw;
+  --start-y: 0vh;
+  --delay: 12s;
+}
+.preloader__icon {
+  display: block;
+  animation: logo-scale 6.5s linear var(--delay) both;
+}
+.preloader__logo--logo-whitemark {
+  opacity: 0;
+  animation-name: center;
 }
 .preloader__download {
-  position: absolute;
+  position: fixed;
+  left: 50%;
   bottom: 80px;
   width: 280px;
   height: 2px;
@@ -474,20 +492,77 @@ textarea {
   background-color: #484848;
   overflow: hidden;
   z-index: 110;
+  transform: translateX(-50%);
 }
 .preloader__download-bar {
-  width: 0%;
+  width: 100%;
   height: 100%;
   background-color: #ffffff;
-  animation: fill 3s ease-in-out forwards; /* forwards сохраняет 100% в конце */
+  animation: fill 18.5s linear forwards; /* forwards сохраняет 100% в конце */
 }
 
 @keyframes fill {
   from {
-    width: 0%;
+    transform: scaleX(0);
+    transform-origin: left;
   }
   to {
-    width: 100%;
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+@keyframes fly-to-center {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(var(--start-x), var(--start-y));
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translate(0, 0);
+  }
+}
+@keyframes logo-scale {
+  0% {
+    opacity: 0;
+    transform: scale(1.4);
+    filter: blur(6px);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0px);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.15);
+  }
+}
+@keyframes center {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translate(var(--start-x), var(--start-y)) scale(4);
+    filter: blur(15px);
+  }
+  20% {
+    opacity: 1;
+    filter: blur(0px);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translate(0, 0) scale(1);
+  }
+  90% {
+    opacity: 0.2;
+  }
+  100% {
+    opacity: 1;
   }
 }
 .link {
