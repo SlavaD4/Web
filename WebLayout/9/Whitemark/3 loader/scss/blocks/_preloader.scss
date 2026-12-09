@@ -1,74 +1,74 @@
 @use "sass:list";
 
-$logo-fly-duration: 6.5s;
+$logo-fly-duration: 5.7s;
 $total-scene-duration: 18.5s;
 $preloader-fade-duration: 2s;
 
 $logos-vectors: (
     logo-cutu: (
-        60vw,
-        -60vh,
-        0.8s
+        calc(50vw + 250px),
+        -25vh,
+        0.5s
     ),
     logo-reference: (
-        -60vw,
-        15vh,
-        1.6s
+        calc(-50vw - 250px),
+        5vh,
+        1.5s
     ),
     logo-gals: (
         -15vw,
-        60vh,
-        2.4s
+        calc(50vh + 250px),
+        2.5s
     ),
     logo-ingrad: (
-        60vw,
-        60vh,
-        3.2s
+        calc(45vw + 250px),
+        calc(50vh + 250px),
+        3.5s
     ),
     logo-alcon: (
-        -60vw,
+        calc(-50vw - 250px),
         -15vh,
-        4s
+        4.5s
     ),
     logo-coldy: (
         15vw,
-        -60vh,
-        4.8s
+        calc(-50vh - 250px),
+        5.2s
     ),
     logo-forma: (
-        15vw,
-        60vh,
-        5.6s
+        10vw,
+        calc(50vh + 250px),
+        5.9s
     ),
     logo-sminex: (
         -15vw,
-        -60vh,
-        6.4s
+        calc(-50vh - 250px),
+        6.5s
     ),
     logo-veren: (
-        -60vw,
-        60vh,
-        6.8s
-    ),
-    logo-wafidevelopment: (
-        60vw,
-        60vh,
+        calc(-50vw - 250px),
+        calc(50vh + 250px),
         7s
     ),
+    logo-wafidevelopment: (
+        -10vw,
+        calc(-50vh - 250px),
+        7.7s
+    ),
     logo-aeon: (
-        -15vw,
-        -60vh,
-        7.2s
+        calc(50vw + 250px),
+        5vh,
+        8.2s
     ),
     logo-snegiri: (
         15vw,
-        60vh,
-        7.4s
+        calc(50vh + 250px),
+        9s
     ),
     logo-whitemark: (
         0vw,
         0vh,
-        12s
+        13s
     )
 );
 
@@ -91,7 +91,7 @@ $logos-vectors: (
         // animation: fly-to-center $logo-fly-duration cubic-bezier(0.4, 0, 0.8, 1) both;
         animation-name: fly-to-center;
         animation-duration: $logo-fly-duration;
-        animation-timing-function: cubic-bezier(0.4, 0, 0.8, 1);
+        animation-timing-function: cubic-bezier(0.19, 0.82, 0.32, 1);
         animation-delay: var(--delay);
         animation-fill-mode: both;
         will-change: transform, opacity;
@@ -120,7 +120,12 @@ $logos-vectors: (
 
     &__icon {
         display: block;
-        animation: logo-scale $logo-fly-duration linear var(--delay) both;
+        animation: logo-scale $logo-fly-duration cubic-bezier(0.25, 0.46, 0.45, 0.94) var(--delay) both;
+        will-change: transform, opacity, filter;
+
+        // will-change: transform, opacity, filter; — это CSS-свойство оптимизации
+        // производительности, которое заранее предупреждает браузер,
+        // какие именно параметры элемента будут меняться во время анимации.
     }
 
     &__logo--logo-whitemark {
@@ -142,7 +147,8 @@ $logos-vectors: (
     }
 
     &__download-bar {
-        width: 100%; height: 100%;
+        width: 100%;
+        height: 100%;
         background-color: #ffffff;
         animation: fill $total-scene-duration linear forwards; /* forwards сохраняет 100% в конце */
     }
@@ -151,12 +157,11 @@ $logos-vectors: (
 @keyframes fill {
     from {
         transform: scaleX(0);
-         transform-origin: left;
+        transform-origin: left;
     }
     to {
         transform: scaleX(1);
-         transform-origin: left;
-       
+        transform-origin: left;
     }
 }
 
@@ -175,28 +180,24 @@ $logos-vectors: (
 @keyframes logo-scale {
     0% {
         opacity: 0;
-        transform: scale(1.4);
-        filter: blur(6px);
+        transform: scale(2.8);
+        filter: blur(8px);
     }
 
-    50% {
+    22% {
         opacity: 1;
-        transform: scale(1);
         filter: blur(0px);
     }
 
     70% {
         opacity: 1;
-        transform: scale(1);
-    }
-
-    85% {
-        opacity: 0.85;
+        filter: blur(0px);
     }
 
     100% {
         opacity: 0;
         transform: scale(0.15);
+        filter: blur(0px);
     }
 }
 
@@ -208,7 +209,7 @@ $logos-vectors: (
     }
     20% {
         opacity: 1;
-       filter: blur(0px);
+        filter: blur(0px);
     }
 
     70% {

@@ -403,80 +403,81 @@ textarea {
   z-index: 120;
   color: white;
   animation-name: fly-to-center;
-  animation-duration: 6.5s;
-  animation-timing-function: cubic-bezier(0.4, 0, 0.8, 1);
+  animation-duration: 5.7s;
+  animation-timing-function: cubic-bezier(0.19, 0.82, 0.32, 1);
   animation-delay: var(--delay);
   animation-fill-mode: both;
   will-change: transform, opacity;
 }
 .preloader__logo--logo-cutu {
-  --start-x: 60vw;
-  --start-y: -60vh;
-  --delay: 0.8s;
+  --start-x: calc(50vw + 250px);
+  --start-y: -25vh;
+  --delay: 0.5s;
 }
 .preloader__logo--logo-reference {
-  --start-x: -60vw;
-  --start-y: 15vh;
-  --delay: 1.6s;
+  --start-x: calc(-50vw - 250px);
+  --start-y: 5vh;
+  --delay: 1.5s;
 }
 .preloader__logo--logo-gals {
   --start-x: -15vw;
-  --start-y: 60vh;
-  --delay: 2.4s;
+  --start-y: calc(50vh + 250px);
+  --delay: 2.5s;
 }
 .preloader__logo--logo-ingrad {
-  --start-x: 60vw;
-  --start-y: 60vh;
-  --delay: 3.2s;
+  --start-x: calc(45vw + 250px);
+  --start-y: calc(50vh + 250px);
+  --delay: 3.5s;
 }
 .preloader__logo--logo-alcon {
-  --start-x: -60vw;
+  --start-x: calc(-50vw - 250px);
   --start-y: -15vh;
-  --delay: 4s;
+  --delay: 4.5s;
 }
 .preloader__logo--logo-coldy {
   --start-x: 15vw;
-  --start-y: -60vh;
-  --delay: 4.8s;
+  --start-y: calc(-50vh - 250px);
+  --delay: 5.2s;
 }
 .preloader__logo--logo-forma {
-  --start-x: 15vw;
-  --start-y: 60vh;
-  --delay: 5.6s;
+  --start-x: 10vw;
+  --start-y: calc(50vh + 250px);
+  --delay: 5.9s;
 }
 .preloader__logo--logo-sminex {
   --start-x: -15vw;
-  --start-y: -60vh;
-  --delay: 6.4s;
+  --start-y: calc(-50vh - 250px);
+  --delay: 6.5s;
 }
 .preloader__logo--logo-veren {
-  --start-x: -60vw;
-  --start-y: 60vh;
-  --delay: 6.8s;
-}
-.preloader__logo--logo-wafidevelopment {
-  --start-x: 60vw;
-  --start-y: 60vh;
+  --start-x: calc(-50vw - 250px);
+  --start-y: calc(50vh + 250px);
   --delay: 7s;
 }
+.preloader__logo--logo-wafidevelopment {
+  --start-x: -10vw;
+  --start-y: calc(-50vh - 250px);
+  --delay: 7.7s;
+}
 .preloader__logo--logo-aeon {
-  --start-x: -15vw;
-  --start-y: -60vh;
-  --delay: 7.2s;
+  --start-x: calc(50vw + 250px);
+  --start-y: 5vh;
+  --delay: 8.2s;
 }
 .preloader__logo--logo-snegiri {
   --start-x: 15vw;
-  --start-y: 60vh;
-  --delay: 7.4s;
+  --start-y: calc(50vh + 250px);
+  --delay: 9s;
 }
 .preloader__logo--logo-whitemark {
   --start-x: 0vw;
   --start-y: 0vh;
-  --delay: 12s;
+  --delay: 13s;
 }
 .preloader__icon {
   display: block;
-  animation: logo-scale 6.5s linear var(--delay) both;
+  animation: logo-scale 5.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) var(--delay) both;
+  will-change: transform, opacity, filter;
 }
 .preloader__logo--logo-whitemark {
   opacity: 0;
@@ -524,24 +525,21 @@ textarea {
 @keyframes logo-scale {
   0% {
     opacity: 0;
-    transform: scale(1.4);
-    filter: blur(6px);
+    transform: scale(2.8);
+    filter: blur(8px);
   }
-  50% {
+  22% {
     opacity: 1;
-    transform: scale(1);
     filter: blur(0px);
   }
   70% {
     opacity: 1;
-    transform: scale(1);
-  }
-  85% {
-    opacity: 0.85;
+    filter: blur(0px);
   }
   100% {
     opacity: 0;
     transform: scale(0.15);
+    filter: blur(0px);
   }
 }
 @keyframes center {
