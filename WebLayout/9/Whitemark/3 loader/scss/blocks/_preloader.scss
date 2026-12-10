@@ -1,4 +1,33 @@
 @use "sass:list";
+@use "sass:math";
+
+@function generate-warp-stars($count) {
+    $shadows: ();
+
+    @for $i from 1 through $count {
+        $x: (math.random(160) - 80) * 1vw;
+        $y: (math.random(160) - 80) * 1vh;
+
+        // Для каждой звезды рисуем шлейф из 10 точек, уходящих строго от центра
+        @for $step from 0 through 4 {
+            $factor: 1 + ($step * 0.022); // Каждая следующая точка чуть дальше от центра
+            $alpha: 0.75 - ($step * 0.05); // Прозрачность плавно тает к хвосту
+            $shadows: list.append($shadows, #{$x * $factor} #{$y * $factor} rgba(255, 255, 255, $alpha), comma);
+        }
+    }
+
+    @return $shadows;
+}
+
+@function generate-stars($count) {
+    $shadows: ();
+    @for $i from 1 through $count {
+        $x: (math.random(200) - 100) * 1vw;
+        $y: (math.random(200) - 100) * 1vh;
+        $shadows: list.append($shadows, #{$x} #{$y} rgba(255, 255, 255, 0.45), comma);
+    }
+    @return $shadows;
+}
 
 $logo-fly-duration: 5.7s;
 $total-scene-duration: 17.5s;
@@ -79,7 +108,7 @@ $logos-vectors: (
     place-items: center;
     background-color: #020301;
     z-index: 1000;
-    overflow: hidden; // чтобы вынесенные за край экрана логотипы не создавали горизонтальную полосу прокрутки.
+    overflow: hidden;
     animation: preloader-hide $preloader-fade-duration ease-out $total-scene-duration forwards;
 
     &__logo {
@@ -131,8 +160,10 @@ $logos-vectors: (
 
     &__logo--logo-whitemark {
         opacity: 0;
-        animation-name: center;
         display: block;
+        animation-name: center;
+
+        animation-timing-function: ease-in-out;
     }
 
     &__download {
@@ -144,17 +175,106 @@ $logos-vectors: (
         border-radius: 60px;
         background-color: #484848;
         overflow: hidden;
-        z-index: 110;
+        z-index: 150;
         transform: translateX(-50%);
-        transform: scaleX(0);
     }
 
     &__download-bar {
         width: 100%;
         height: 100%;
         background-color: #ffffff;
+        transform: scaleX(0);
         transform-origin: left;
         animation: fill $total-scene-duration linear forwards; /* forwards сохраняет 100% в конце */
+    }
+
+    &__stars {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        perspective: 500px;
+        // Глубина 3D-пространства: чем меньше число, тем резче разлет звезд к краям
+        overflow: hidden;
+        pointer-events: none;
+    }
+
+    &__stars-warp {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 2px;
+        height: 2px;
+        border-radius: 50%;
+        background: transparent;
+        box-shadow: generate-warp-stars(100); // 50 звезд со световыми хвостами
+        opacity: 0;
+        will-change: transform, opacity;
+        animation: stars-fly 4s cubic-bezier(0.3, 0, 0.2, 1) forwards;
+    }
+
+    &__stars-layer {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 2px;
+        height: 2px;
+        border-radius: 50%;
+        background: transparent;
+        box-shadow: generate-stars(90); // Генерируем 90 звезд на слой
+        opacity: 0;
+        will-change: transform, opacity;
+        animation: stars-fly 3s linear infinite;
+
+        // Запускаем 3 слоя со сдвигом в 1 секунду, чтобы поток был непрерывным
+        &:nth-child(2) {
+            box-shadow: generate-stars(80); // Уникальный узор звезд для 2-го слоя
+            animation-delay: 1s;
+        }
+
+        &:nth-child(3) {
+            box-shadow: generate-stars(90); // Уникальный узор звезд для 3-го слоя
+            animation-delay: 2s;
+        }
+    }
+}
+
+@keyframes hyperspace-jump {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.2);
+    }
+
+    25% {
+        opacity: 1;
+    }
+
+    70% {
+        opacity: 0.8;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(2.2);
+    }
+}
+
+@keyframes stars-fly {
+    0% {
+        opacity: 0;
+        transform: translate3d(-50%, -50%, -800px);
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    80% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate3d(-50%, -50%, 500px);
     }
 }
 
@@ -206,22 +326,21 @@ $logos-vectors: (
         transform: translate(-50%, -50%) translate(var(--start-x), var(--start-y)) scale(4);
         filter: blur(15px);
     }
-    20% {
+    30% {
         opacity: 1;
         filter: blur(0px);
     }
 
-    70% {
-        opacity: 1;
+    60% {
+        opacity: 0.1;
         transform: translate(-50%, -50%) translate(0, 0) scale(1);
     }
 
     90% {
-        opacity: 0.2;
-    }
-
-    100% {
         opacity: 1;
+    }
+    100% {
+        opacity: 0.1;
     }
 }
 
@@ -241,6 +360,9 @@ $logos-vectors: (
     .preloader {
         animation-delay: 0.3s;
         animation-duration: 0.3s;
+    }
+    .preloader__stars {
+        display: none;
     }
     .preloader__logo {
         display: none;
